@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Übungsprogramm für das kleine Einmaleins mit einstellbarem Zeitziel, Rechenhilfen und Wiederholung.">
+  <title>Einmaleins-Trainer</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <img src="assets/icon.svg" alt="" class="logo" width="56" height="56">
+      <div>
+        <h1>Einmaleins-Trainer</h1>
+        <p class="lead">Übe das kleine Einmaleins, bis du die Ergebnisse auswendig weißt.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+
+    <!-- Startseite / Einstellungen -->
+    <section id="view-start" class="view" aria-labelledby="start-title">
+      <h2 id="start-title" tabindex="-1">Übung einstellen</h2>
+
+      <details class="goals">
+        <summary>Was lerne ich hier?</summary>
+        <ul>
+          <li>Du kennst die Ergebnisse der Einmaleins-Reihen von 1 bis 10.</li>
+          <li>Du kannst sie schnell und sicher aus dem Kopf sagen.</li>
+          <li>Du weißt, wie du ein Ergebnis aus einer leichten Aufgabe ableiten kannst, wenn du es vergessen hast.</li>
+          <li>Zu jeder Malaufgabe kennst du die passende Geteiltaufgabe.</li>
+        </ul>
+        <p>Das Zeitziel hilft dir zu merken, welche Aufgaben du schon auswendig weißt. Wenn die Zeit um ist, darfst du trotzdem in Ruhe weiterrechnen. Es gibt keine Noten. Deine Ergebnisse werden nicht gespeichert und nirgendwohin gesendet.</p>
+      </details>
+
+      <form id="settings-form" class="settings" novalidate>
+        <fieldset>
+          <legend>1. Welche Reihen?</legend>
+          <div class="choice-row row-grid" id="row-choices">
+            <label class="pill"><input type="checkbox" name="row" value="1"> <span>1er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="2" checked> <span>2er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="3"> <span>3er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="4"> <span>4er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="5" checked> <span>5er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="6"> <span>6er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="7"> <span>7er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="8"> <span>8er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="9"> <span>9er</span></label>
+            <label class="pill"><input type="checkbox" name="row" value="10" checked> <span>10er</span></label>
+          </div>
+          <div class="quick-select">
+            <button type="button" class="btn btn-small" id="btn-rows-core">Kernreihen (1, 2, 5, 10)</button>
+            <button type="button" class="btn btn-small" id="btn-rows-all">Alle Reihen</button>
+            <button type="button" class="btn btn-small" id="btn-rows-none">Keine</button>
+          </div>
+          <p class="field-error" id="rows-error" hidden>Bitte wähle mindestens eine Reihe aus.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Welche Aufgaben?</legend>
+          <div class="choice-row">
+            <label class="pill"><input type="radio" name="op" value="mul" checked> <span>Malaufgaben (3 · 4)</span></label>
+            <label class="pill"><input type="radio" name="op" value="div"> <span>Geteiltaufgaben (12 : 4)</span></label>
+            <label class="pill"><input type="radio" name="op" value="mix"> <span>Gemischt</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Zeitziel pro Aufgabe</legend>
+          <p class="legend-help" id="time-help">Wenn die Zeit um ist, geht es nicht automatisch weiter. Du kannst in Ruhe fertig rechnen.</p>
+          <div class="choice-row">
+            <label class="pill"><input type="radio" name="time" value="4" checked aria-describedby="time-help"> <span>4 Sekunden</span></label>
+            <label class="pill"><input type="radio" name="time" value="8" aria-describedby="time-help"> <span>8 Sekunden</span></label>
+            <label class="pill"><input type="radio" name="time" value="15" aria-describedby="time-help"> <span>15 Sekunden</span></label>
+            <label class="pill"><input type="radio" name="time" value="0" aria-describedby="time-help"> <span>Ohne Zeit</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Wie viele Aufgaben?</legend>
+          <div class="choice-row">
+            <label class="pill"><input type="radio" name="count" value="10" checked> <span>10</span></label>
+            <label class="pill"><input type="radio" name="count" value="20"> <span>20</span></label>
+            <label class="pill"><input type="radio" name="count" value="30"> <span>30</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>5. Ablauf</legend>
+          <label class="choice">
+            <input type="checkbox" name="auto" id="opt-auto" checked>
+            <span><strong>Nach einer richtigen Antwort automatisch weiter</strong><br><small>Die nächste Aufgabe kommt nach 1,5 Sekunden. Nach einer falschen Antwort wartet das Programm immer, bis du „Weiter“ drückst.</small></span>
+          </label>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Übung starten</button>
+          <button type="button" class="btn btn-secondary" id="btn-show-table">Einmaleins-Tafel ansehen</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Einmaleins-Tafel -->
+    <section id="view-table" class="view" aria-labelledby="table-title" hidden>
+      <h2 id="table-title" tabindex="-1">Einmaleins-Tafel</h2>
+      <p>In der Zeile steht die erste Zahl, in der Spalte die zweite. Wo sich Zeile und Spalte treffen, steht das Ergebnis. Tipp: 3 · 7 und 7 · 3 haben dasselbe Ergebnis (Tauschaufgabe). Wenn du die Kernreihen 1, 2, 5 und 10 kennst, kannst du viele andere Aufgaben daraus ableiten.</p>
+      <div class="table-scroll" role="region" aria-labelledby="table-title" tabindex="0">
+        <table class="times-table">
+          <caption class="visually-hidden">Einmaleins von 1 · 1 bis 10 · 10</caption>
+          <thead id="times-head"></thead>
+          <tbody id="times-body"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-table-start">Jetzt üben</button>
+        <button type="button" class="btn btn-secondary" id="btn-table-back">Zurück zur Startseite</button>
+      </div>
+    </section>
+
+    <!-- Übung -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-title" hidden>
+      <div class="quiz-top">
+        <p id="quiz-progress" class="progress-text">Aufgabe 1 von 10</p>
+        <div class="progress-bar" aria-hidden="true"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+
+      <h2 id="quiz-title" class="visually-hidden">Aufgabe</h2>
+
+      <form id="answer-form" class="task-card" novalidate>
+        <label for="answer" class="task-line">
+          <span id="task-text" class="task-text" aria-hidden="true">3 · 4</span>
+          <span class="task-eq" aria-hidden="true">=</span>
+          <span id="task-spoken" class="visually-hidden">3 mal 4 gleich</span>
+        </label>
+        <input id="answer" name="answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" autocorrect="off" spellcheck="false" class="answer-input" aria-describedby="answer-help">
+        <p id="answer-help" class="visually-hidden">Gib das Ergebnis ein und drücke Enter.</p>
+
+        <div id="timer" class="timer" hidden>
+          <div class="timer-bar" aria-hidden="true"><div id="timer-fill" class="timer-fill"></div></div>
+          <p id="timer-text" class="timer-text"></p>
+        </div>
+
+        <div class="keypad" id="keypad" role="group" aria-label="Zifferntasten">
+          <button type="button" class="key" data-key="7">7</button>
+          <button type="button" class="key" data-key="8">8</button>
+          <button type="button" class="key" data-key="9">9</button>
+          <button type="button" class="key" data-key="4">4</button>
+          <button type="button" class="key" data-key="5">5</button>
+          <button type="button" class="key" data-key="6">6</button>
+          <button type="button" class="key" data-key="1">1</button>
+          <button type="button" class="key" data-key="2">2</button>
+          <button type="button" class="key" data-key="3">3</button>
+          <button type="button" class="key key-del" data-key="del" aria-label="Letzte Ziffer löschen">⌫</button>
+          <button type="button" class="key" data-key="0">0</button>
+          <button type="submit" class="key key-ok" id="btn-check">Prüfen</button>
+        </div>
+      </form>
+
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="dots" class="dots-wrap" hidden></div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-next" hidden>Weiter</button>
+        <button type="button" class="btn btn-quiet" id="btn-quit">Übung beenden</button>
+      </div>
+    </section>
+
+    <!-- Auswertung -->
+    <section id="view-result" class="view" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" tabindex="-1">Geschafft!</h2>
+      <p id="result-summary" class="result-summary"></p>
+      <p id="result-time" class="result-time" hidden></p>
+      <p class="note">Diese Auswertung ist nur für dich zur Selbstkontrolle. Sie wird nicht gespeichert und verschwindet, wenn du die Seite schließt. Du kannst den Bericht unten ausdrucken oder als PDF sichern und deiner Lehrkraft zeigen.</p>
+
+      <!-- Ergebnisbericht: wird nur angezeigt bzw. gedruckt, nie gespeichert oder gesendet -->
+      <section id="report" class="report" aria-labelledby="report-title">
+        <p class="print-only report-app">Einmaleins-Trainer</p>
+        <h3 id="report-title">Ergebnisbericht</h3>
+        <p class="print-only report-name">Name: <span class="write-line"></span> Klasse: <span class="write-line short"></span></p>
+        <dl id="report-meta" class="report-meta"></dl>
+
+        <div id="report-errors" hidden>
+          <h4>Diese Aufgaben kannst du noch üben</h4>
+          <div class="table-scroll report-scroll" role="region" aria-labelledby="report-errors-caption" tabindex="0">
+            <table class="report-table">
+              <caption id="report-errors-caption" class="visually-hidden">Aufgaben, die beim ersten Versuch noch nicht richtig oder noch nicht im Zeitziel gelöst wurden</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Aufgabe</th>
+                  <th scope="col">Deine Antwort</th>
+                  <th scope="col">Richtig ist</th>
+                  <th scope="col">Wiederholung</th>
+                </tr>
+              </thead>
+              <tbody id="report-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <p id="report-none" class="report-none" hidden></p>
+
+        <p class="print-only report-foot">Dieser Bericht dient nur der Selbstkontrolle. Er ist keine Bewertung und keine Note. Er wurde von der Lernanwendung weder gespeichert noch übertragen.</p>
+      </section>
+
+      <div class="actions">
+        <button type="button" class="btn btn-secondary" id="btn-print">Bericht drucken oder als PDF sichern</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="btn-repeat-errors" hidden>Nur diese Aufgaben üben</button>
+        <button type="button" class="btn btn-secondary" id="btn-again">Neue Übung</button>
+        <button type="button" class="btn btn-quiet" id="btn-home">Zur Startseite</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Ergänzendes Übungsangebot. Ersetzt nicht das Lehrwerk und dient nicht der Notengebung. Eingaben und Ergebnisse bleiben nur in diesem Browserfenster und werden nicht gespeichert oder übertragen.</p>
+    </div>
+  </footer>
+</body>
+</html>
